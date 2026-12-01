@@ -34,6 +34,37 @@ const { caseStudies } = await import(pathToFileURL(caseStudiesDataTmp).href);
 fs.unlinkSync(seoDataTmp);
 fs.unlinkSync(caseStudiesDataTmp);
 
+// Data-driven blog guides and solution pages: each file in these folders
+// (except the index.js registry) is a plain object with no imports, so it can
+// be loaded in Node from a temporary .mjs copy.
+const loadDataDir = async (relDir) => {
+  const dir = path.join(projectRoot, relDir);
+  const items = [];
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.js') && f !== 'index.js')) {
+    const tmp = path.join(__dirname, `.data.${path.basename(file, '.js')}.generated.mjs`);
+    fs.copyFileSync(path.join(dir, file), tmp);
+    try {
+      items.push((await import(pathToFileURL(tmp).href)).default);
+    } finally {
+      fs.unlinkSync(tmp);
+    }
+  }
+  return items;
+};
+
+const SITE_URL = 'https://xammer.com';
+const toMeta = (item, ogType) => ({
+  title: item.metaTitle,
+  description: item.metaDescription,
+  keywords: [item.primaryKeyword, ...item.secondaryKeywords].join(', '),
+  canonical: `${SITE_URL}${item.path}`,
+  ogImage: `${SITE_URL}${item.image}`,
+  ogImageAlt: item.ogImageAlt,
+  ogType,
+});
+const blogPosts = await loadDataDir('src/data/blogPosts');
+const solutionPages = await loadDataDir('src/data/solutions');
+
 const routes = [
   { urlPath: '/', data: seo.HOME_SEO },
   { urlPath: '/services/aws', data: seo.AWS_SEO },
@@ -228,6 +259,8 @@ const routes = [
     },
   },
   ...caseStudies.map((cs) => ({ urlPath: `/case-studies/${cs.slug}`, data: cs.seo })),
+  ...blogPosts.map((p) => ({ urlPath: p.path, data: toMeta(p, 'article') })),
+  ...solutionPages.map((p) => ({ urlPath: p.path, data: toMeta(p, 'website') })),
 ];
 
 const escapeHtml = (str) =>

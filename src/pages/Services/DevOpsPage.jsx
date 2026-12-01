@@ -8,6 +8,7 @@ import ServiceProcess from '../../components/services/ServiceProcess';
 import ServiceTestimonials from '../../components/services/ServiceTestimonials';
 import ServiceFAQ from '../../components/services/ServiceFAQ';
 import ServiceCTA from '../../components/services/ServiceCTA';
+import { buildSolutionSchemas } from '../Solutions/SolutionPage';
 
 const heroStats = [
   { value: 70,  suffix: '%',    label: 'Faster Deployment Cycles', color: 'blue' },
@@ -68,12 +69,41 @@ const testimonials = [
 ];
 
 const faqs = [
+  { q: 'What is a DevOps automation platform?', a: 'A DevOps automation platform connects source control, CI/CD pipelines, infrastructure as code, security scanning, deployment and monitoring into one automated workflow. Xammer builds and operates this for you through XamOps, using the tools you already have — so releases, environments and rollbacks run without manual steps.' },
+  { q: 'How does Xammer help automate manual DevOps tasks?', a: 'We start by measuring where engineers spend time on repetitive work — manual deployments, environment setup, approvals, patching and on-call toil. We then automate manual DevOps tasks in order of impact with CI/CD pipeline automation services, Terraform infrastructure as code automation and Ansible, typically delivering the first quick wins within two weeks.' },
+  { q: 'Do you provide DevSecOps pipeline security integration?', a: 'Yes. DevSecOps pipeline security integration is part of every pipeline we build: SAST, dependency and container image scanning, secrets detection and policy-as-code checks run automatically, with security gates that block risky changes before they reach production.' },
   { q: 'What CI/CD tools does Xammer work with?', a: 'We work with all major CI/CD platforms: GitHub Actions, GitLab CI/CD, Azure DevOps Pipelines, AWS CodePipeline/CodeBuild, Jenkins, CircleCI, and Bitbucket Pipelines. We recommend the tool that best fits your existing tech stack and team skills — not what\'s most convenient for us.' },
   { q: 'How do you migrate from our current manual deployment process?', a: 'We use a phased approach: first we build the new pipeline alongside your current process, then migrate one application or service at a time. This means your team continues shipping throughout the migration with zero disruption. The full migration typically takes 4–8 weeks depending on the number of applications.' },
   { q: 'Do you support on-premise Kubernetes as well as managed (EKS/AKS/GKE)?', a: 'Yes. We support managed Kubernetes on all major cloud providers (EKS, AKS, GKE) as well as self-managed clusters on bare metal or VM infrastructure. For regulated industries requiring sovereign infrastructure, we also implement Kubernetes on MeitY-compliant data center environments.' },
   { q: 'What is DevSecOps and why should we implement it?', a: 'DevSecOps integrates security practices directly into the DevOps pipeline — so every code commit is scanned for vulnerabilities, every container image is checked before deployment, and every infrastructure change is validated against security policies automatically. It shifts security left (earlier in the process) where issues are far cheaper to fix than in production.' },
   { q: 'How do you handle multi-environment deployments (dev/staging/prod)?', a: 'We design environment promotion workflows where code flows automatically from feature branches through development and staging environments before reaching production — with automated testing gates at each stage and manual approval for production deployments where required. Environment configuration is managed via Terraform workspaces and environment-specific variable injection.' },
 ];
+
+const SCHEMAS = buildSolutionSchemas({
+  path: '/services/devops',
+  title: 'DevOps Automation Platform & Services',
+  image: DEVOPS_SEO.image,
+  ogImageAlt: DEVOPS_SEO.ogImageAlt,
+  metaTitle: DEVOPS_SEO.title,
+  metaDescription: DEVOPS_SEO.description,
+  primaryKeyword: DEVOPS_SEO.primaryKeyword,
+  secondaryKeywords: DEVOPS_SEO.secondaryKeywords,
+  breadcrumbParent: null,
+  usps: [
+    { value: '70%', label: 'faster deployment cycles' },
+    { value: '90%', label: 'fewer deployment failures' },
+    { value: '99.9%', label: 'pipeline uptime' },
+    { value: '1,000+', label: 'pipelines built' },
+    { value: '24x7', label: 'SRE support' },
+  ],
+  solutions: { categories: solutions },
+  faqs: { items: faqs },
+  schemaService: {
+    name: 'DevOps Automation Platform & Services by Xammer',
+    serviceType: 'DevOps automation, CI/CD and infrastructure as code services',
+    description: 'Xammer delivers a DevOps automation platform and services that automate manual DevOps tasks with CI/CD pipeline automation services, Terraform infrastructure as code automation, Kubernetes operations, observability and DevSecOps pipeline security integration.',
+  },
+});
 
 const DevOpsPage = () => (
   <>
@@ -83,13 +113,15 @@ const DevOpsPage = () => (
       keywords={DEVOPS_SEO.keywords}
       canonical={DEVOPS_SEO.canonical}
       ogImage={DEVOPS_SEO.ogImage}
+      ogImageAlt={DEVOPS_SEO.ogImageAlt}
+      schemas={SCHEMAS}
     />
     <main>
       <ServiceHero
         badge="DevOps & Platform Engineering"
-        title="DevOps Automation Services —"
+        title="DevOps Automation Platform & Services —"
         highlight="Ship Faster, Break Less, Scale Confidently"
-        subtitle="Xammer's DevOps practice designs and builds the CI/CD pipelines, Infrastructure as Code, Kubernetes environments, and observability stacks that let your engineering team ship with confidence — from multiple times a day to truly continuous deployment."
+        subtitle="Xammer's DevOps automation platform, powered by XamOps, helps you automate manual DevOps tasks end to end — CI/CD pipelines, Terraform infrastructure as code, Kubernetes environments, DevSecOps and observability — so your engineering team ships with confidence, from multiple times a day to truly continuous deployment."
         stats={heroStats}
         accent="blue"
         ctaPrimary={{ text: 'Get Free DevOps Assessment', to: '/contact' }}
@@ -97,7 +129,7 @@ const DevOpsPage = () => (
       />
       <ServiceBenefits
         label="Why DevOps Matters"
-        title="What Modern DevOps Actually Delivers"
+        title="What a Modern DevOps Automation Platform Actually Delivers"
         subtitle="DevOps is not just about tools — it is about compressing the time between a developer committing code and that code running reliably in production, with confidence at every step."
         items={benefits}
         accent="blue"
@@ -122,7 +154,7 @@ const DevOpsPage = () => (
       />
       <ServiceFAQ
         label="FAQ"
-        title="Frequently Asked Questions — DevOps Automation Services India"
+        title="Frequently Asked Questions — DevOps Automation Platform & Services"
         items={faqs}
         accent="blue"
       />

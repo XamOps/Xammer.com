@@ -12,6 +12,7 @@ import ServiceProcess from '../../components/services/ServiceProcess';
 import ServiceTestimonials from '../../components/services/ServiceTestimonials';
 import ServiceFAQ from '../../components/services/ServiceFAQ';
 import ServiceCTA from '../../components/services/ServiceCTA';
+import { buildSolutionSchemas } from '../Solutions/SolutionPage';
 
 const heroStats = [
   { value: 10,   suffix: 'x',   label: 'Faster Deployments',  color: 'violet' },
@@ -115,6 +116,9 @@ const testimonials = [
 ];
 
 const faqs = [
+  { q: 'What is a cloud operations automation platform?', a: 'A cloud operations automation platform brings CI/CD, infrastructure as code, Kubernetes operations, observability, security guardrails and cost controls into one managed operating model. XamOps delivers this as managed DevOps as a service: Xammer engineers build and run the automation across AWS, Azure, Google Cloud and Oracle Cloud, with 24x7 SRE cloud operations support behind it.' },
+  { q: 'Is XamOps a multi-cloud infrastructure automation platform?', a: 'Yes. XamOps standardises Terraform, Pulumi and Ansible automation, Kubernetes on EKS, GKE, AKS and OKE, and CI/CD pipelines across clouds, so teams get one multi-cloud infrastructure automation platform with consistent guardrails instead of a different toolchain for every provider.' },
+  { q: 'Does XamOps include automated cloud cost optimization?', a: 'Yes. Continuous cloud cost engineering is part of XamOps: rightsizing, off-hours scheduling, Spot and Reserved capacity management and anomaly monitoring. Automated cloud cost optimization runs alongside deployments and operations, so savings are maintained rather than achieved once.' },
   { q: 'What is Xamops and how is it different from standard DevOps consulting?', a: "Xamops is Xammer's fully managed DevOps-as-a-Service offering. Unlike project-based consulting, Xamops is an ongoing managed service — we become your dedicated DevOps and SRE team, responsible for your pipelines, infrastructure, platform, and 24x7 operations. You get senior DevOps expertise without the hiring, training, and retention overhead of building an internal team." },
   { q: 'What technologies does the Xamops team work with?', a: 'Xamops covers the full modern DevOps stack: GitHub Actions, GitLab CI, Jenkins, ArgoCD, Flux for CI/CD; Terraform, Pulumi, Ansible for IaC; Kubernetes (EKS, GKE, AKS, OKE, on-prem) for containers; Prometheus, Grafana, Datadog, New Relic, ELK for observability; SonarQube, Snyk, Trivy, OPA for DevSecOps; and all major cloud providers.' },
   { q: 'How quickly can Xamops get our CI/CD pipeline running?', a: 'For a standard application, we can have a working CI/CD pipeline in production within one week. For complex multi-service or multi-environment setups, a complete pipeline implementation typically takes two to four weeks. We always start with quick wins that deliver value within the first few days.' },
@@ -122,6 +126,32 @@ const faqs = [
   { q: 'How does Xamops handle incidents and on-call?', a: 'Xamops includes 24x7 SRE coverage with defined SLAs: P1 (production down) — 15-minute response; P2 (significant degradation) — 30-minute response; P3 (non-critical) — 2-hour response. We integrate with your existing alerting tools or set up a complete observability stack, and every incident is followed by a blameless post-incident review.' },
   { q: 'What DORA metrics improvement can we expect with Xamops?', a: 'Organisations adopting Xamops typically see deployment frequency increase from monthly to daily or multiple-per-day, lead time for changes reduce from weeks to hours, change failure rate drop by 60–70%, and MTTR (mean time to recovery) reduce from hours to minutes. Exact improvements vary by starting point and workload complexity.' },
 ];
+
+const SCHEMAS = buildSolutionSchemas({
+  path: '/products/xamops',
+  title: 'XamOps Cloud Operations Automation Platform',
+  image: XAMOPS_SEO.image,
+  ogImageAlt: XAMOPS_SEO.ogImageAlt,
+  metaTitle: XAMOPS_SEO.title,
+  metaDescription: XAMOPS_SEO.description,
+  primaryKeyword: XAMOPS_SEO.primaryKeyword,
+  secondaryKeywords: XAMOPS_SEO.secondaryKeywords,
+  breadcrumbParent: null,
+  usps: [
+    { value: '10x', label: 'faster deployments' },
+    { value: '70%', label: 'reduced incident rate' },
+    { value: '500+', label: 'pipelines built' },
+    { value: '99.9%', label: 'pipeline uptime' },
+    { value: '24x7', label: 'SRE coverage with 15-minute P1 response' },
+  ],
+  solutions: { categories: solutions },
+  faqs: { items: faqs },
+  schemaService: {
+    name: 'XamOps Cloud Operations Automation Platform by Xammer',
+    serviceType: 'Managed DevOps as a service and cloud operations automation',
+    description: 'XamOps is a cloud operations automation platform delivered as managed DevOps as a service: CI/CD, Kubernetes, infrastructure as code, DevSecOps, observability, automated cloud cost optimization and 24x7 SRE cloud operations support across AWS, Azure, Google Cloud and Oracle Cloud.',
+  },
+});
 
 const XamopsPage = () => (
   <>
@@ -131,13 +161,15 @@ const XamopsPage = () => (
       keywords={XAMOPS_SEO.keywords}
       canonical={XAMOPS_SEO.canonical}
       ogImage={XAMOPS_SEO.ogImage}
+      ogImageAlt={XAMOPS_SEO.ogImageAlt}
+      schemas={SCHEMAS}
     />
     <main>
       <ServiceHero
-        badge="Xamops — DevOps-as-a-Service by Xammer"
-        title="Xamops — Ship Faster,"
-        highlight="Operate Smarter, Scale Confidently"
-        subtitle="Xamops is Xammer's fully managed DevOps-as-a-Service. We design, build, and operate your entire DevOps platform — CI/CD pipelines, Kubernetes infrastructure, IaC, DevSecOps, observability, and 24x7 SRE operations — so your engineers can focus on building products, not managing infrastructure."
+        badge="XamOps — Managed DevOps as a Service by Xammer"
+        title="XamOps Cloud Operations Automation Platform —"
+        highlight="Ship Faster, Operate Smarter, Scale Confidently"
+        subtitle="XamOps is Xammer's cloud operations automation platform, delivered as fully managed DevOps as a service. We design, build, and operate your CI/CD pipelines, Kubernetes infrastructure, IaC, DevSecOps, observability, automated cloud cost optimization, and 24x7 SRE operations — so your engineers can focus on building products, not managing infrastructure."
         stats={heroStats}
         accent="violet"
         ctaPrimary={{ text: 'Get Free DevOps Assessment', to: '/contact' }}
@@ -145,15 +177,15 @@ const XamopsPage = () => (
       />
       <ServiceBenefits
         label="Why Xamops"
-        title="Everything Your DevOps Platform Needs — Managed for You"
+        title="Why Teams Choose the XamOps Cloud Operations Automation Platform"
         subtitle="Xamops delivers elite DevOps engineering without the hiring headache. From CI/CD automation to Kubernetes orchestration to 24x7 SRE — we manage it all so your team can ship faster with confidence."
         items={benefits}
         accent="violet"
       />
       <ServiceSolutions
         label="What's Included"
-        title="Xamops DevOps Services — Full Stack, Fully Managed"
-        subtitle="Xamops covers the complete DevOps lifecycle — from code commit to production monitoring. Every service is set up, documented, and operated by our dedicated engineers."
+        title="XamOps Services — A Multi-Cloud Infrastructure Automation Platform, Fully Managed"
+        subtitle="XamOps covers the complete DevOps lifecycle — from code commit to production monitoring — as a multi-cloud infrastructure automation platform across AWS, Azure, Google Cloud and Oracle Cloud. Every service is set up, documented, and operated by our dedicated engineers, with 24x7 SRE cloud operations support."
         categories={solutions}
         accent="violet"
       />
@@ -171,7 +203,7 @@ const XamopsPage = () => (
       />
       <ServiceFAQ
         label="FAQ"
-        title="Frequently Asked Questions — Xamops DevOps-as-a-Service"
+        title="Frequently Asked Questions — XamOps Cloud Operations Automation Platform"
         items={faqs}
         accent="violet"
       />

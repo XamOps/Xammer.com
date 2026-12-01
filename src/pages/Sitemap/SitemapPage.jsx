@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import SEO from '../../components/common/SEO';
 import { SITEMAP_SEO } from '../../utils/seoData';
 import PageHero from '../../components/common/PageHero';
+import blogPosts from '../../data/blogPosts';
+import solutionPages from '../../data/solutions';
 import './SitemapPage.css';
 
 const siteMap = [
@@ -30,6 +32,17 @@ const siteMap = [
       { label: 'Cyber Security Managed Services', href: '/services/cyber-security' },
       { label: 'Digital Transformation Services', href: '/services/digital-transformation' },
     ],
+  },
+  {
+    heading: 'XamOps Solutions',
+    links: [
+      { label: 'XamOps Cloud Operations Automation Platform', href: '/products/xamops' },
+      ...solutionPages.map((p) => ({ label: p.title, href: p.path })),
+    ],
+  },
+  {
+    heading: 'Cloud & DevOps Guides',
+    links: blogPosts.map((p) => ({ label: p.title, href: p.path })),
   },
   {
     heading: 'ERP Services',

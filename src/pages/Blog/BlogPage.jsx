@@ -3,9 +3,22 @@ import { Link } from 'react-router-dom';
 import SEO from '../../components/common/SEO';
 import { BLOG_SEO } from '../../utils/seoData';
 import PageHero from '../../components/common/PageHero';
+import blogPosts from '../../data/blogPosts';
 import './BlogPage.css';
 
+const guidePosts = blogPosts.map((p) => ({
+  tag: p.category,
+  accent: p.accent,
+  readTime: p.readTime,
+  date: p.dateLabel,
+  title: p.title,
+  excerpt: p.excerpt,
+  img: p.image,
+  href: p.path,
+}));
+
 const posts = [
+  ...guidePosts,
   { tag: 'Google Workspace', accent: 'green', readTime: '8 min', date: 'Sep 2026', title: 'Authorized Google Partners in India', excerpt: 'Xammer, one of the Authorized Google Partners in India, offers 100% technical support by authorized engineers, 180+ certified engineers, and secure Google Workspace & Google Cloud implementation.', img: '/images/event-img2.jpeg', href: '/authorized-google-partners-in-india' },
   { tag: 'Google Cloud', accent: 'green', readTime: '8 min', date: 'Sep 2026', title: 'Certified Google Cloud Partner in Noida', excerpt: 'Xammer is a Certified Google Cloud Partner in Noida offering 100% technical support by authorized engineers, secure migration, managed services, and scalable GCP solutions.', img: '/images/event-img1.jpeg', href: '/certified-google-cloud-partner-in-noida' },
   { tag: 'Google Cloud', accent: 'blue', readTime: '7 min', date: 'Sep 2026', title: 'Google Cloud Cost Optimization Services in Ahmedabad', excerpt: 'Xammer delivers Google Cloud Cost Optimization Services in Ahmedabad targeting 30%-40% savings through rightsizing, FinOps, and 100% technical support.', img: '/images/event-img2.jpeg', href: '/google-cloud-cost-optimization-services-in-ahmedabad' },
@@ -35,8 +48,8 @@ const BlogPage = () => (
       <PageHero
         badge="Read by 4,000+ IT Leaders Across India"
         title="Cloud Insights &"
-        highlight="City Guides"
-        subtitle="In-depth guides on AWS, Azure, Google Cloud, and Oracle Cloud services, cost optimization, and managed operations for businesses across Delhi NCR, Bangalore, Gurgaon & Ahmedabad."
+        highlight="Practical Guides"
+        subtitle="In-depth guides on cloud cost optimization, Kubernetes, DevOps automation, SRE, and cloud security, plus AWS, Azure, Google Cloud, and Oracle Cloud city guides for Delhi NCR, Bangalore, Gurgaon & Ahmedabad."
         accent="blue"
       />
 

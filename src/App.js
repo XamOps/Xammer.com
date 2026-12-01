@@ -45,6 +45,10 @@ import GoogleCloudManagedServicesBangalorePage from './pages/Blog/GoogleCloudMan
 import GoogleCloudTransformationGurgaonPage from './pages/Blog/GoogleCloudTransformationGurgaonPage';
 import AuthorizedGooglePartnersIndiaPage from './pages/Blog/AuthorizedGooglePartnersIndiaPage';
 import PartnersPage              from './pages/Partners/PartnersPage';
+import ProblemBlogPage           from './pages/Blog/ProblemBlogPage';
+import SolutionPage              from './pages/Solutions/SolutionPage';
+import blogPosts                 from './data/blogPosts';
+import solutionPages             from './data/solutions';
 
 /* -- Legal -------------------------------------------- */
 import PrivacyPolicyPage         from './pages/Legal/PrivacyPolicyPage';
@@ -116,6 +120,14 @@ function App() {
           <Route path="/google-cloud-transformation-services-in-gurgaon" element={<GoogleCloudTransformationGurgaonPage />} />
           <Route path="/authorized-google-partners-in-india" element={<AuthorizedGooglePartnersIndiaPage />} />
           <Route path="/partners"                      element={<PartnersPage />} />
+
+          {/* Problem-based blog guides & solution pages (data-driven) */}
+          {blogPosts.map((post) => (
+            <Route key={post.path} path={post.path} element={<ProblemBlogPage post={post} />} />
+          ))}
+          {solutionPages.map((page) => (
+            <Route key={page.path} path={page.path} element={<SolutionPage page={page} />} />
+          ))}
 
           {/* Legal */}
           <Route path="/privacy-policy"                element={<PrivacyPolicyPage />} />

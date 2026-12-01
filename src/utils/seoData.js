@@ -180,13 +180,23 @@ export const CYBER_SEO = {
 
 /* ── DevOps ("/services/devops") ────────────────────────────── */
 export const DEVOPS_SEO = {
-  title: 'DevOps Automation Services | Delhi NCR | Xammer',
+  title: 'DevOps Automation Platform & Services | 70% Faster Releases',
   description:
-    'DevOps automation for Delhi, Noida & Gurgaon — CI/CD pipelines, Terraform IaC, Kubernetes, DevSecOps & observability. Deploy faster. Free DevOps assessment.',
+    'DevOps automation platform by Xammer: 70% faster deployments, 90% fewer failures, 1,000+ pipelines built, 99.9% pipeline uptime and 24x7 SRE. Free assessment.',
   keywords:
-    'DevOps services Delhi NCR, CI/CD pipeline Delhi, Kubernetes managed services Noida, DevSecOps Gurgaon, Terraform IaC India, DevOps automation Delhi, SRE services India',
+    'DevOps automation platform, automate manual DevOps tasks, CI/CD pipeline automation services, Terraform infrastructure as code automation, DevSecOps pipeline security integration',
   canonical: `${SITE_URL}/services/devops`,
-  ogImage: OG_IMAGE,
+  ogImage: `${SITE_URL}/images/solutions/devops-automation-platform.jpg`,
+  ogImageAlt: 'DevOps automation platform by Xammer - CI/CD, Terraform, Ansible and Kubernetes automation with 70% faster releases',
+  ogType: 'website',
+  image: '/images/solutions/devops-automation-platform.jpg',
+  primaryKeyword: 'DevOps automation platform',
+  secondaryKeywords: [
+    'automate manual DevOps tasks',
+    'CI/CD pipeline automation services',
+    'Terraform infrastructure as code automation',
+    'DevSecOps pipeline security integration',
+  ],
 };
 
 /* ── Digital Transformation ("/services/digital-transformation") */
@@ -235,13 +245,23 @@ export const XAMCLOUD_SEO = {
 
 /* ── XamOps ("/products/xamops") ────────────────────────────── */
 export const XAMOPS_SEO = {
-  title: 'Xamops — DevOps-as-a-Service Platform | Delhi NCR | Xammer',
+  title: 'XamOps Cloud Operations Automation Platform | 10x Faster',
   description:
-    "Xamops is Xammer's fully managed DevOps-as-a-Service for Delhi NCR enterprises. CI/CD, Kubernetes, IaC, DevSecOps & 24x7 SRE. Free DevOps assessment.",
+    'XamOps cloud operations automation platform: 10x faster deployments, 70% fewer incidents, 500+ pipelines, 99.9% uptime and 24x7 SRE. 4.9/5 from 1,359 reviews.',
   keywords:
-    'DevOps as a Service Delhi NCR, managed DevOps platform Delhi, CI/CD pipeline management Noida, Kubernetes managed service Gurgaon, SRE as a service India, XamOps product',
+    'cloud operations automation platform, managed DevOps as a service, multi-cloud infrastructure automation platform, automated cloud cost optimization, 24x7 SRE cloud operations support',
   canonical: `${SITE_URL}/products/xamops`,
-  ogImage: OG_IMAGE,
+  ogImage: `${SITE_URL}/images/solutions/cloud-operations-automation-platform.jpg`,
+  ogImageAlt: 'XamOps cloud operations automation platform - CI/CD, Kubernetes, IaC, cost engineering and 24x7 SRE by Xammer',
+  ogType: 'website',
+  image: '/images/solutions/cloud-operations-automation-platform.jpg',
+  primaryKeyword: 'cloud operations automation platform',
+  secondaryKeywords: [
+    'managed DevOps as a service',
+    'multi-cloud infrastructure automation platform',
+    'automated cloud cost optimization',
+    '24x7 SRE cloud operations support',
+  ],
 };
 
 /* ── Contact ("/contact") ───────────────────────────────────── */
