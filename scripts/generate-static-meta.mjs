@@ -319,3 +319,34 @@ for (const { urlPath, data } of routes) {
 }
 
 console.log(`generate-static-meta: wrote ${written} route-specific index.html files.`);
+
+// sitemap.xml is built from the same route list, so every new page added
+// above (including data-driven blogs and solution pages) is listed automatically.
+const today = new Date().toISOString().slice(0, 10);
+const lastmodByPath = Object.fromEntries(
+  blogPosts.filter((p) => p.dateModified || p.datePublished).map((p) => [p.path, p.dateModified || p.datePublished]),
+);
+const priorityFor = (urlPath) => {
+  if (urlPath === '/') return '1.0';
+  if (/^\/(services|products|solutions)\//.test(urlPath)) return '0.9';
+  if (/^\/(blog|case-studies)\//.test(urlPath)) return '0.7';
+  if (['/privacy-policy', '/terms', '/sitemap'].includes(urlPath)) return '0.3';
+  return '0.8';
+};
+const urls = routes
+  .filter(({ data }) => data)
+  .map(({ urlPath, data }) => {
+    const loc = data.canonical || `${SITE_URL}${urlPath === '/' ? '/' : urlPath}`;
+    return [
+      '  <url>',
+      `    <loc>${escapeHtml(loc)}</loc>`,
+      `    <lastmod>${lastmodByPath[urlPath] || today}</lastmod>`,
+      `    <priority>${priorityFor(urlPath)}</priority>`,
+      '  </url>',
+    ].join('\n');
+  });
+fs.writeFileSync(
+  path.join(buildDir, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+);
+console.log(`generate-static-meta: wrote sitemap.xml with ${urls.length} URLs.`);

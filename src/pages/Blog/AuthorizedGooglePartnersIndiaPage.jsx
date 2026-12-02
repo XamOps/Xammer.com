@@ -113,6 +113,17 @@ const SCHEMAS = [
       'url': 'https://xammer.com',
       'numberOfEmployees': { '@type': 'QuantitativeValue', 'value': 180 },
     },
+  },
+  {
+    // Rating sits on a Product node: Google rejects aggregateRating on Service.
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${PAGE_CANONICAL}#product`,
+    'name': 'Authorized Google Partners in India - Xammer',
+    'description': 'Xammer is among the Authorized Google Partners in India, delivering Google Workspace and Google Cloud consultation, migration, secure implementation, and after-sales assistance with 100% technical support by 180+ certified engineers across 1,000+ projects.',
+    'url': PAGE_CANONICAL,
+    'image': OG_IMAGE,
+    'brand': { '@type': 'Brand', 'name': 'Xammer' },
     'aggregateRating': {
       '@type': 'AggregateRating',
       'ratingValue': RATING_VALUE,

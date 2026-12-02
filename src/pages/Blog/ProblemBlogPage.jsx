@@ -4,7 +4,7 @@ import SEO from '../../components/common/SEO';
 import PageHero from '../../components/common/PageHero';
 import FAQAccordion from '../../components/common/FAQAccordion';
 import RichText, { toPlainText } from '../../components/content/RichText';
-import { SITE_URL, PUBLISHER, aggregateRating } from '../../data/schemaDefaults';
+import { SITE_URL, PUBLISHER, ratedProduct } from '../../data/schemaDefaults';
 import './NoidaLandingPage.css';
 import './ProblemBlogPage.css';
 
@@ -85,8 +85,13 @@ const buildSchemas = (post) => {
         { '@type': 'Country', name: 'United Kingdom' },
       ],
       provider: { '@type': 'Organization', name: 'Xammer', url: SITE_URL },
-      aggregateRating: aggregateRating(),
     },
+    ratedProduct({
+      url: canonical,
+      name: post.schemaService.name,
+      description: `${post.schemaService.description} Key highlights: ${uspSummary}.`,
+      image,
+    }),
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',

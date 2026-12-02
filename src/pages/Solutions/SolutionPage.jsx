@@ -12,7 +12,7 @@ import ServiceProcess from '../../components/services/ServiceProcess';
 import ServiceFAQ from '../../components/services/ServiceFAQ';
 import ServiceCTA from '../../components/services/ServiceCTA';
 import RichText, { toPlainText } from '../../components/content/RichText';
-import { SITE_URL, PUBLISHER, aggregateRating } from '../../data/schemaDefaults';
+import { SITE_URL, PUBLISHER, ratedProduct } from '../../data/schemaDefaults';
 import '../Blog/NoidaLandingPage.css';
 import './SolutionPage.css';
 
@@ -81,8 +81,14 @@ export const buildSolutionSchemas = (page) => {
           itemOffered: { '@type': 'Service', name: c.title, description: c.items.join('; ') },
         })),
       },
-      aggregateRating: aggregateRating(),
     },
+    ratedProduct({
+      url: canonical,
+      name: page.schemaService.name,
+      description: `${page.schemaService.description} Key highlights: ${uspSummary}.`,
+      image,
+      brand: 'XamOps',
+    }),
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',

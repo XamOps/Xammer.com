@@ -23,3 +23,19 @@ export const aggregateRating = () => ({
   reviewCount: RATING.reviewCount,
   ratingCount: RATING.reviewCount,
 });
+
+// Google only accepts aggregateRating (review snippets) on specific types such
+// as Product, SoftwareApplication or Organization; on Service it is reported as
+// "Invalid object type for field <parent_node>". So the rating lives on its own
+// Product node, while the Service node describes the offering without it.
+export const ratedProduct = ({ url, name, description, image, brand = 'Xammer' }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  '@id': `${url}#product`,
+  name,
+  description,
+  image,
+  url,
+  brand: { '@type': 'Brand', name: brand },
+  aggregateRating: aggregateRating(),
+});
