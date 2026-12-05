@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from './Link';
 import { MapPin, CheckCircle2, ArrowRight } from 'lucide-react';
 import CaseStudyLogo from './CaseStudyLogo';
 import './CaseStudyCard.css';

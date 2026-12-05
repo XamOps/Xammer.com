@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { Link } from '../../common/Link';
+import { stripTrailingSlash } from '../../../utils/url';
 import {
   ChevronDown, Cloud, Database,
   ArrowRight, Server, Zap, Sun, Moon,
@@ -87,6 +89,7 @@ const Navbar = () => {
   const [mobileCloudOpen,    setMobileCloudOpen]    = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const location = useLocation();
+  const currentPath = stripTrailingSlash(location.pathname);
   const navRef   = useRef(null);
   const { theme, toggle: toggleTheme } = useTheme();
 
@@ -126,10 +129,10 @@ const Navbar = () => {
 
           {/* Desktop nav */}
           <nav className="navbar__nav">
-            <Link to="/" className={`navbar__link${location.pathname === '/' ? ' navbar__link--active' : ''}`}>
+            <Link to="/" className={`navbar__link${currentPath === '/' ? ' navbar__link--active' : ''}`}>
               Home
             </Link>
-            <Link to="/about" className={`navbar__link${location.pathname === '/about' ? ' navbar__link--active' : ''}`}>
+            <Link to="/about" className={`navbar__link${currentPath === '/about' ? ' navbar__link--active' : ''}`}>
               About Us
             </Link>
 
@@ -201,7 +204,7 @@ const Navbar = () => {
             </div>
             */}
 
-            <Link to="/contact" className={`navbar__link${location.pathname === '/contact' ? ' navbar__link--active' : ''}`}>
+            <Link to="/contact" className={`navbar__link${currentPath === '/contact' ? ' navbar__link--active' : ''}`}>
               Contact Us
             </Link>
           </nav>

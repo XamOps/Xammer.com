@@ -1,5 +1,5 @@
 import { ArrowRight, Mail, Phone } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '../common/Link';
 import './ServiceCTA.css';
 
 const ServiceCTA = ({

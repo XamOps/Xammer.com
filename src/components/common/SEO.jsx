@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { withTrailingSlash, normalizeSchemaUrls } from '../../utils/url';
 
 const SITE_NAME   = 'Xammer';
 const AUTHOR      = 'Xammer IT Solutions';
@@ -10,7 +11,7 @@ const SEO = ({
   title,
   description,
   keywords,
-  canonical,
+  canonical: rawCanonical,
   ogImage,
   ogImageAlt,
   ogType = 'website',
@@ -18,6 +19,9 @@ const SEO = ({
   noIndex = false,
 }) => {
   const robots = noIndex ? 'noindex, nofollow' : 'index, follow';
+  // Pages are served at "/path/" (no-slash URLs 301 there), so canonical and
+  // every xammer.com URL inside JSON-LD must use the trailing-slash form.
+  const canonical = withTrailingSlash(rawCanonical);
 
   return (
     <Helmet>
@@ -53,7 +57,7 @@ const SEO = ({
       {/* ── JSON-LD Schemas ─────────────────────────────────── */}
       {schemas.map((schema, i) => (
         <script key={i} type="application/ld+json">
-          {JSON.stringify(schema)}
+          {JSON.stringify(normalizeSchemaUrls(schema))}
         </script>
       ))}
     </Helmet>

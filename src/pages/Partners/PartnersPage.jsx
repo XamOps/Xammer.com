@@ -1,5 +1,5 @@
 import { ArrowRight, Award, Users, TrendingUp, Globe } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/common/Link';
 import SEO from '../../components/common/SEO';
 import { PARTNERS_SEO } from '../../utils/seoData';
 import PageHero from '../../components/common/PageHero';

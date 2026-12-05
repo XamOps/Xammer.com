@@ -1,4 +1,5 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '../../../components/common/Link';
 import {
   ArrowRight, ArrowLeft, MapPin, Globe2, Building2, Target,
   ListChecks, ShieldCheck, Cog, Lock, Gauge, Cloud, CheckCircle2, Phone,

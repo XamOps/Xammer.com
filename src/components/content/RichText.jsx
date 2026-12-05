@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../common/Link';
 
 /*
  * Tiny inline formatter for content data files.

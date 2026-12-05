@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../common/Link';
 import { ArrowRight, PlayCircle } from 'lucide-react';
 import WaveCyberBg from './WaveCyberBg';
 import './HeroSection.css';

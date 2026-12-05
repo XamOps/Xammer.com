@@ -5,8 +5,10 @@
  * Home page's tags for every URL. react-helmet-async still overrides these
  * client-side after JS loads; this just makes the pre-JS payload correct too.
  *
- * Apache serves each folder's index.html directly for its matching path, so
- * no server-side routing is required for these known routes.
+ * nginx serves each folder's index.html directly for its matching path, so
+ * no server-side routing is required for these known routes. Because these
+ * are folders, nginx 301-redirects "/path" to "/path/": every canonical and
+ * sitemap URL is therefore emitted with a trailing slash.
  */
 import fs from 'fs';
 import path from 'path';
@@ -33,6 +35,12 @@ const { caseStudies } = await import(pathToFileURL(caseStudiesDataTmp).href);
 
 fs.unlinkSync(seoDataTmp);
 fs.unlinkSync(caseStudiesDataTmp);
+
+// Shared trailing-slash helper (same one the React app uses for canonicals).
+const urlTmp = path.join(__dirname, '.url.generated.mjs');
+fs.copyFileSync(path.join(projectRoot, 'src/utils/url.js'), urlTmp);
+const { withTrailingSlash } = await import(pathToFileURL(urlTmp).href);
+fs.unlinkSync(urlTmp);
 
 // Data-driven blog guides and solution pages: each file in these folders
 // (except the index.js registry) is a plain object with no imports, so it can
@@ -276,7 +284,9 @@ const template = fs.readFileSync(path.join(buildDir, 'index.html'), 'utf8');
 const applyMeta = (html, data) => {
   const title = escapeHtml(data.title);
   const description = escapeHtml(data.description);
-  const canonical = data.canonical;
+  // nginx 301-redirects "/path" to "/path/", so the canonical must be the
+  // trailing-slash URL or Google reports "Page with redirect".
+  const canonical = withTrailingSlash(data.canonical);
 
   html = html.replace(/<title>.*?<\/title>/s, `<title>${title}</title>`);
   html = html.replace(/<meta name="title" content=".*?">/s, `<meta name="title" content="${title}">`);
@@ -336,7 +346,7 @@ const priorityFor = (urlPath) => {
 const urls = routes
   .filter(({ data }) => data)
   .map(({ urlPath, data }) => {
-    const loc = data.canonical || `${SITE_URL}${urlPath === '/' ? '/' : urlPath}`;
+    const loc = withTrailingSlash(data.canonical || `${SITE_URL}${urlPath}`);
     return [
       '  <url>',
       `    <loc>${escapeHtml(loc)}</loc>`,

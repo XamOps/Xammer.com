@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../../common/Link';
 import {
   Phone, Mail, MapPin, ArrowRight, Send
 } from 'lucide-react';

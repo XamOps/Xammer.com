@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../../common/Link';
 import {
   ArrowRight, Cloud, Server, GitBranch,
   Globe, Layers, ShieldCheck, Zap,

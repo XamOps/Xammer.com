@@ -1,5 +1,5 @@
 import { Clock, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/common/Link';
 import SEO from '../../components/common/SEO';
 import { BLOG_SEO } from '../../utils/seoData';
 import PageHero from '../../components/common/PageHero';

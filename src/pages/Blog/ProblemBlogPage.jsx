@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../components/common/Link';
 import SEO from '../../components/common/SEO';
 import PageHero from '../../components/common/PageHero';
 import FAQAccordion from '../../components/common/FAQAccordion';

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../../common/Link';
 import { ArrowRight, Phone, Award, Globe, ShieldCheck, FileCheck } from 'lucide-react';
 import './WhyNumberOne.css';
 

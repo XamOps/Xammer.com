@@ -58,10 +58,13 @@ import SitemapPage               from './pages/Sitemap/SitemapPage';
 import WhatsAppButton from './components/common/WhatsAppButton';
 // import ContactPopup from './components/common/ContactPopup';
 import ScrollToTop from './components/common/ScrollToTop';
+import SEO from './components/common/SEO';
 import './styles/global.css';
 
 const NotFound = () => (
   <main style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16, textAlign: 'center', padding: '0 24px' }}>
+    {/* The server answers unknown paths with 200 + index.html; noindex stops them being indexed as soft 404s. */}
+    <SEO title="Page Not Found | Xammer" description="The page you're looking for doesn't exist." noIndex />
     <div style={{ fontSize: '4rem' }}>404</div>
     <h1 style={{ color: 'var(--text-primary)', fontSize: '1.5rem' }}>Page Not Found</h1>
     <p style={{ color: 'var(--text-muted)' }}>The page you're looking for doesn't exist.</p>

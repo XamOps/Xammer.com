@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../../common/Link';
 import { Briefcase, ArrowRight } from 'lucide-react';
 import CaseStudyCard from '../../common/CaseStudyCard';
 import { caseStudies } from '../../../utils/caseStudiesData';

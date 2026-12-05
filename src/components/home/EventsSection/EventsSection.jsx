@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../../common/Link';
 import { Calendar, ArrowRight } from 'lucide-react';
 import './EventsSection.css';
 
