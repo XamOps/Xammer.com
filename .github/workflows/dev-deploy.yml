@@ -1,18 +1,19 @@
-name: Build and Deploy to EC2
+name: Build and Deploy DEV to EC2
 
 on:
   push:
     branches:
-      - main
+      - dev
 
 permissions:
   contents: read
   id-token: write   # OIDC ke liye zaroori
 
+concurrency:
+  group: deploy-dev   # ek time par ek hi dev deploy
+  cancel-in-progress: false
+
 jobs:
-  # ─────────────────────────────────────────────
-  # JOB A: Security Check — deploy se pehle chalta hai
-  # ─────────────────────────────────────────────
   security-check:
     runs-on: ubuntu-latest
     steps:
@@ -60,9 +61,6 @@ jobs:
 
           echo "Security scan passed — no suspicious patterns found"
 
-  # ─────────────────────────────────────────────
-  # JOB B: Build (early check) + Deploy — sirf security-check pass hone par
-  # ─────────────────────────────────────────────
   deploy:
     needs: security-check
     runs-on: ubuntu-latest
@@ -108,35 +106,32 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ap-south-2
 
-      - name: Deploy on server via SSM (clone/pull + build + atomic swap + reload nginx)
+      - name: Deploy DEV on server via SSM
         run: |
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "${{ secrets.AWS_INSTANCE_ID }}" \
             --document-name "AWS-RunShellScript" \
-            --comment "Xammer.com deploy from GitHub Actions" \
+            --comment "dev.xammer.com deploy from GitHub Actions" \
             --parameters 'commands=[
               "export HOME=/root",
               "set -e",
               "mkdir -p /root/.ssh",
               "ssh-keyscan -H github.com >> /root/.ssh/known_hosts 2>/dev/null || true",
-              "SRC_DIR=/home/ec2-user/xammer-source",
+              "SRC_DIR=/home/ec2-user/xammer-source-dev",
+              "DEST=/home/ec2-user/dev.xammer.com",
               "if [ ! -d \"$SRC_DIR/.git\" ]; then git clone git@github.com:XamOps/Xammer.com.git \"$SRC_DIR\"; fi",
               "git config --global --add safe.directory $SRC_DIR",
               "cd $SRC_DIR",
-              "git fetch origin main",
-              "git reset --hard origin/main",
+              "git fetch origin dev",
+              "git reset --hard origin/dev",
               "npm ci",
               "npm run build",
               "if [ ! -d \"$SRC_DIR/build\" ] || [ -z \"$(ls -A $SRC_DIR/build)\" ]; then echo Build folder empty or missing on server; exit 1; fi",
-              "FILES=$(grep -rl xammer /etc/nginx 2>/dev/null || true)",
-              "if [ -n \"$FILES\" ]; then for f in $FILES; do if grep -qE \"try_files[[:space:]]+\\$uri[[:space:]]+/index\\.html;\" \"$f\"; then cp \"$f\" \"$f.bak.$(date +%Y%m%d%H%M%S)\"; sed -i -E \"s#try_files[[:space:]]+\\$uri[[:space:]]+/index\\.html;#try_files \\$uri \\$uri/ \\$uri/index.html /index.html;#\" \"$f\"; fi; done; fi",
-              "nginx -t",
-              "rm -rf /home/ec2-user/xammer.in/build_backup",
-              "if [ -d /home/ec2-user/xammer.in/build ]; then mv /home/ec2-user/xammer.in/build /home/ec2-user/xammer.in/build_backup; fi",
-              "cp -r $SRC_DIR/build /home/ec2-user/xammer.in/build",
-              "systemctl reload nginx",
-              "echo Deployed at: $(date) > /home/ec2-user/xammer.in/deploy.log",
-              "echo Commit: $(cd $SRC_DIR && git rev-parse HEAD) >> /home/ec2-user/xammer.in/deploy.log",
+              "rm -rf $DEST/build_backup",
+              "if [ -d $DEST/build ]; then mv $DEST/build $DEST/build_backup; fi",
+              "cp -r $SRC_DIR/build $DEST/build",
+              "echo Deployed at: $(date) > $DEST/deploy.log",
+              "echo Commit: $(git rev-parse HEAD) >> $DEST/deploy.log",
               "echo Deployment successful"
             ]' \
             --query "Command.CommandId" --output text)
@@ -144,8 +139,6 @@ jobs:
           echo "SSM Command ID: $COMMAND_ID"
           echo "COMMAND_ID=$COMMAND_ID" >> "$GITHUB_ENV"
 
-          # `aws ssm wait command-executed` gives up after ~100s, but the
-          # on-server npm ci + build takes longer. Poll for up to 25 minutes.
           for i in $(seq 1 150); do
             STATUS=$(aws ssm get-command-invocation \
               --command-id "$COMMAND_ID" \
