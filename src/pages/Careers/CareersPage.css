@@ -33,3 +33,53 @@
   .careers-jobs__top { flex-direction: column; }
   .careers-jobs__apply { width: 100%; justify-content: center; }
 }
+
+/* ---- Live openings (Odoo Recruitment) ---- */
+.careers-filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; padding: 16px; margin-bottom: 24px; position: relative; z-index: 1; }
+.careers-filters__search { display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--border-card); border-radius: var(--radius-sm); color: var(--text-muted); background: var(--bg-primary); }
+.careers-filters__search input { flex: 1; border: 0; background: transparent; color: var(--text-primary); padding: 10px 0; font: inherit; outline: none; }
+.careers-filters select { padding: 10px 12px; border: 1px solid var(--border-card); border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); font: inherit; }
+.careers-state { padding: 32px; text-align: center; color: var(--text-muted); position: relative; z-index: 1; }
+.careers-jobs__card--stale { opacity: 0.6; }
+.careers-pager { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; position: relative; z-index: 1; color: var(--text-muted); font-size: 0.9rem; }
+.careers-pager button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.careers-detail { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding-top: 24px; }
+.careers-detail__back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: var(--blue); cursor: pointer; font: inherit; padding: 0; }
+.careers-detail__card { padding: 32px; }
+.careers-detail__title { font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin-bottom: 12px; }
+.careers-detail__description { margin-top: 20px; color: var(--text-secondary); line-height: 1.75; font-size: 0.95rem; }
+.careers-detail__description ul, .careers-detail__description ol { padding-left: 20px; margin: 8px 0; }
+.careers-detail__description h2, .careers-detail__description h3 { color: var(--text-primary); margin: 18px 0 8px; }
+
+.careers-apply { padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+.careers-apply__title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
+.careers-apply__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.careers-apply__field { display: flex; flex-direction: column; gap: 6px; }
+.careers-apply__field label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+.careers-apply__field input, .careers-apply__field textarea { padding: 10px 12px; border: 1px solid var(--border-card); border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); font: inherit; }
+.careers-apply__field--error input, .careers-apply__field--error textarea, .careers-apply__field--error .careers-apply__file { border-color: #f85149; }
+.careers-apply__error { font-size: 0.8rem; color: #f85149; }
+.careers-apply__file { display: flex; align-items: center; gap: 8px; padding: 12px; border: 1px dashed var(--border-card); border-radius: var(--radius-sm); color: var(--text-muted); cursor: pointer; font-weight: 400 !important; }
+.careers-apply__file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.careers-apply__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.careers-apply__consent label { display: flex; gap: 10px; align-items: flex-start; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+.careers-apply__consent a { color: var(--blue); text-decoration: underline; }
+.careers-apply__alert { display: flex; align-items: center; gap: 8px; color: #f85149; font-size: 0.9rem; }
+.careers-apply__progress { height: 6px; border-radius: 3px; background: var(--border-card); overflow: hidden; }
+.careers-apply__progress div { height: 100%; background: var(--blue); transition: width 0.2s ease; }
+.careers-apply__submit { align-self: flex-start; }
+.careers-apply__submit:disabled { opacity: 0.7; cursor: wait; }
+.careers-apply__success { padding: 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--green); }
+.careers-apply__success h3 { color: var(--text-primary); font-size: 1.2rem; }
+.careers-apply__success p { color: var(--text-secondary); }
+.careers-apply__muted { color: var(--text-muted) !important; font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .careers-filters { grid-template-columns: 1fr 1fr; }
+  .careers-filters__search { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .careers-filters, .careers-apply__grid { grid-template-columns: 1fr; }
+  .careers-detail__card, .careers-apply { padding: 20px; }
+}
