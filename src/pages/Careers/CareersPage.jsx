@@ -1,8 +1,13 @@
-import { MapPin, Clock, ArrowRight, Zap, Heart, Users, TrendingUp } from 'lucide-react';
-import { Link } from '../../components/common/Link';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { MapPin, Clock, ArrowRight, Zap, Heart, Users, TrendingUp, Search, Briefcase } from 'lucide-react';
 import SEO from '../../components/common/SEO';
 import { CAREERS_SEO } from '../../utils/seoData';
 import PageHero from '../../components/common/PageHero';
+import {
+  getDepartments, getEmploymentTypes, getLocations, isCareersApiConfigured, jobIdFromSlug, listJobs,
+} from '../../services/careersApi';
+import JobDetail from './JobDetail';
 import './CareersPage.css';
 
 const perks = [
@@ -12,104 +17,197 @@ const perks = [
   { icon: <Heart size={20} />,      color: 'green',  title: 'People-First Culture',      desc: 'Flexible hours, remote-friendly roles, health benefits, and a leadership team that genuinely listens to its engineers.' },
 ];
 
-const openings = [
-  { title: 'Senior AWS Solutions Architect',      dept: 'Cloud Engineering', type: 'Full-time', location: 'Delhi / Remote', exp: '4–8 years',     desc: 'Design and implement complex AWS architectures for enterprise clients. Deep expertise in EC2, EKS, RDS, CloudFormation, and cost optimization required.' },
-  { title: 'DevOps Engineer — CI/CD',             dept: 'DevOps',            type: 'Full-time', location: 'Delhi / Hybrid', exp: '2–5 years',     desc: 'Build and maintain CI/CD pipelines using GitHub Actions, Azure DevOps, and Terraform. Experience with Kubernetes and containerization essential.' },
-  { title: 'Cloud Security Engineer',             dept: 'SecOps',            type: 'Full-time', location: 'Delhi',          exp: '3–6 years',     desc: 'Implement and manage cloud security posture management, IAM hardening, and 24x7 threat detection across AWS, Azure, and GCP environments.' },
-  { title: 'Odoo ERP Functional Consultant',      dept: 'ERP',               type: 'Full-time', location: 'Delhi / Remote', exp: '2–4 years',     desc: 'Lead Odoo ERP implementations for Indian businesses. Expertise in accounting, inventory, manufacturing modules and Indian GST compliance required.' },
-  { title: 'Azure Cloud Engineer',                dept: 'Cloud Engineering', type: 'Full-time', location: 'Delhi / Hybrid', exp: '2–5 years',     desc: 'Manage and optimise Azure infrastructure for enterprise clients. Azure certifications (AZ-900 to AZ-305 level) preferred.' },
-  { title: 'Site Reliability Engineer (SRE)',     dept: 'SRE',               type: 'Full-time', location: 'Delhi',          exp: '3–6 years',     desc: 'Own 24x7 monitoring, incident response, and reliability engineering for production cloud environments across our managed services client base.' },
-  { title: 'Cloud Cost Analyst (FinOps)',         dept: 'FinOps',            type: 'Full-time', location: 'Delhi / Remote', exp: '1–3 years',     desc: 'Analyse cloud spending patterns, identify optimisation opportunities, and implement FinOps best practices across AWS, Azure, and GCP accounts.' },
-  { title: 'Technical Content Writer — Cloud',    dept: 'Marketing',         type: 'Full-time', location: 'Remote',         exp: '1–3 years',     desc: 'Write in-depth technical blog posts, whitepapers, and case studies on cloud architecture, DevOps, and cybersecurity for the Xammer content platform.' },
-];
+const PAGE_SIZE = 10;
+const BADGE_COLORS = ['violet', 'blue', 'red', 'teal', 'green', 'orange', 'cyan'];
+const badgeColor = (department) => (department ? BADGE_COLORS[department.id % BADGE_COLORS.length] : 'blue');
 
-const deptColors = {
-  'Cloud Engineering': 'violet',
-  'DevOps': 'blue',
-  'SecOps': 'red',
-  'ERP': 'teal',
-  'SRE': 'green',
-  'FinOps': 'orange',
-  'Marketing': 'cyan',
+const useDebounced = (value, delay = 350) => {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+  return debounced;
 };
 
-const CareersPage = () => (
-  <>
-    <SEO
-      title={CAREERS_SEO.title}
-      description={CAREERS_SEO.description}
-      keywords={CAREERS_SEO.keywords}
-      canonical={CAREERS_SEO.canonical}
-      ogImage={CAREERS_SEO.ogImage}
-    />
-    <main>
-      <PageHero
-        badge="We're Hiring Across Multiple Roles"
-        title="Build the Future of Cloud"
-        highlight="With Us"
-        subtitle="Join a team of 180+ certified cloud engineers working on some of India's most complex cloud infrastructure challenges. Funded certifications, fast growth, real impact."
-        accent="violet"
-      />
+const JobsSection = ({ onOpen }) => {
+  const [filters, setFilters] = useState({ q: '', department_id: '', employment_type_id: '', location: '' });
+  const [page, setPage] = useState(1);
+  const [options, setOptions] = useState({ departments: [], types: [], locations: [] });
+  const [state, setState] = useState({ status: 'loading', jobs: [], meta: null, message: '' });
+  const query = useDebounced(filters.q);
 
-      {/* Perks */}
-      <section className="careers-perks section">
-        <div className="container">
-          <div className="careers-perks__header">
-            <div className="section-label">Why Xammer</div>
-            <h2 className="section-title">Why Engineers Choose Xammer</h2>
-            <div className="divider" />
-          </div>
-          <div className="careers-perks__grid">
-            {perks.map((p, i) => (
-              <div className={`careers-perks__card glass-card`} key={i}>
-                <div className={`careers-perks__icon careers-perks__icon--${p.color}`}>{p.icon}</div>
-                <h3 className="careers-perks__title">{p.title}</h3>
-                <p className="careers-perks__desc">{p.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+  useEffect(() => {
+    const controller = new AbortController();
+    Promise.all([getDepartments(controller.signal), getEmploymentTypes(controller.signal), getLocations(controller.signal)])
+      .then(([departments, types, locations]) => setOptions({ departments, types, locations }))
+      .catch(() => { /* filters are optional; the list shows its own error */ });
+    return () => controller.abort();
+  }, []);
 
-      {/* Job openings */}
-      <section className="careers-jobs section">
-        <div className="careers-jobs__bg" aria-hidden />
-        <div className="container">
-          <div className="careers-jobs__header">
-            <div className="section-label">Open Positions</div>
-            <h2 className="section-title">Current Openings — {openings.length} Roles</h2>
-            <div className="divider" />
+  useEffect(() => {
+    const controller = new AbortController();
+    setState((current) => ({ ...current, status: 'loading' }));
+    listJobs({ ...filters, q: query, page, limit: PAGE_SIZE }, controller.signal)
+      .then((body) => setState({ status: 'ready', jobs: body.data, meta: body.meta, message: '' }))
+      .catch((error) => {
+        if (error.name !== 'AbortError') setState({ status: 'error', jobs: [], meta: null, message: error.message });
+      });
+    return () => controller.abort();
+  }, [query, filters.department_id, filters.employment_type_id, filters.location, page]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const setFilter = (name) => (event) => {
+    setFilters((current) => ({ ...current, [name]: event.target.value }));
+    setPage(1);
+  };
+  const hasFilters = Object.values(filters).some(Boolean);
+  const total = state.meta ? state.meta.total : 0;
+
+  return (
+    <>
+      <div className="careers-jobs__header">
+        <div className="section-label">Open Positions</div>
+        <h2 className="section-title">
+          {state.status === 'ready' && !hasFilters ? `Current Openings — ${total} ${total === 1 ? 'Role' : 'Roles'}` : 'Current Openings'}
+        </h2>
+        <div className="divider" />
+      </div>
+
+      <div className="careers-filters glass-card" role="search">
+        <label className="careers-filters__search">
+          <Search size={16} />
+          <input type="search" placeholder="Search roles" value={filters.q} onChange={setFilter('q')} maxLength={100}
+                 aria-label="Search roles" />
+        </label>
+        <select value={filters.department_id} onChange={setFilter('department_id')} aria-label="Department">
+          <option value="">All departments</option>
+          {options.departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+        </select>
+        <select value={filters.location} onChange={setFilter('location')} aria-label="Location">
+          <option value="">All locations</option>
+          {options.locations.map((l) => <option key={l.name} value={l.name}>{l.name}</option>)}
+        </select>
+        <select value={filters.employment_type_id} onChange={setFilter('employment_type_id')} aria-label="Employment type">
+          <option value="">All types</option>
+          {options.types.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+        </select>
+      </div>
+
+      <div className="careers-jobs__list" aria-busy={state.status === 'loading'}>
+        {state.status === 'loading' && !state.jobs.length && <div className="careers-state glass-card">Loading openings…</div>}
+        {state.status === 'error' && <div className="careers-state glass-card" role="alert">{state.message}</div>}
+        {state.status === 'ready' && !state.jobs.length && (
+          <div className="careers-state glass-card">
+            {hasFilters ? 'No openings match your search.' : 'There are no open positions right now. Check back soon!'}
           </div>
-          <div className="careers-jobs__list">
-            {openings.map((job, i) => (
-              <div className="careers-jobs__card glass-card" key={i}>
-                <div className="careers-jobs__top">
-                  <div>
-                    <div className="careers-jobs__title">{job.title}</div>
-                    <div className="careers-jobs__meta">
-                      <span className={`badge badge-${deptColors[job.dept] || 'blue'}`}>{job.dept}</span>
-                      <span className="careers-jobs__meta-item"><Clock size={13} /> {job.type}</span>
-                      <span className="careers-jobs__meta-item"><MapPin size={13} /> {job.location}</span>
-                      <span className="careers-jobs__meta-item">Exp: {job.exp}</span>
-                    </div>
-                  </div>
-                  <Link to="/contact" className="btn-secondary careers-jobs__apply">
-                    Apply <ArrowRight size={14} />
-                  </Link>
+        )}
+        {state.jobs.map((job) => (
+          <div className={`careers-jobs__card glass-card ${state.status === 'loading' ? 'careers-jobs__card--stale' : ''}`} key={job.id}>
+            <div className="careers-jobs__top">
+              <div>
+                <div className="careers-jobs__title">{job.title}</div>
+                <div className="careers-jobs__meta">
+                  {job.department && <span className={`badge badge-${badgeColor(job.department)}`}>{job.department.name}</span>}
+                  {job.employment_type && <span className="careers-jobs__meta-item"><Clock size={13} /> {job.employment_type.name}</span>}
+                  {job.location && <span className="careers-jobs__meta-item"><MapPin size={13} /> {job.location}</span>}
+                  {job.experience && <span className="careers-jobs__meta-item"><Briefcase size={13} /> Exp: {job.experience}</span>}
                 </div>
-                <p className="careers-jobs__desc">{job.desc}</p>
               </div>
-            ))}
+              <button type="button" className="btn-secondary careers-jobs__apply" onClick={() => onOpen(job)}>
+                View &amp; Apply <ArrowRight size={14} />
+              </button>
+            </div>
+            {job.summary && <p className="careers-jobs__desc">{job.summary}{job.summary.length >= 220 ? '…' : ''}</p>}
           </div>
+        ))}
+      </div>
 
-          <div className="careers-jobs__cta glass-card">
-            <h3>Don't See a Perfect Fit?</h3>
-            <p>We're always looking for exceptional cloud engineers. Send your resume to <a href="mailto:careers@xammer.com">careers@xammer.com</a> with the role you'd want to build.</p>
-          </div>
-        </div>
-      </section>
-    </main>
-  </>
-);
+      {state.meta && state.meta.pages > 1 && (
+        <nav className="careers-pager" aria-label="Pagination">
+          <button type="button" className="btn-secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
+          <span>Page {state.meta.page} of {state.meta.pages}</span>
+          <button type="button" className="btn-secondary" disabled={page >= state.meta.pages} onClick={() => setPage(page + 1)}>Next</button>
+        </nav>
+      )}
+    </>
+  );
+};
+
+const CareersPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const jobId = useMemo(() => jobIdFromSlug(searchParams.get('job')), [searchParams]);
+
+  const openJob = useCallback((job) => {
+    setSearchParams({ job: job.slug });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [setSearchParams]);
+  const closeJob = useCallback(() => setSearchParams({}), [setSearchParams]);
+
+  return (
+    <>
+      <SEO
+        title={CAREERS_SEO.title}
+        description={CAREERS_SEO.description}
+        keywords={CAREERS_SEO.keywords}
+        canonical={CAREERS_SEO.canonical}
+        ogImage={CAREERS_SEO.ogImage}
+      />
+      <main>
+        {jobId ? (
+          <section className="careers-jobs section">
+            <JobDetail jobId={jobId} onBack={closeJob} />
+          </section>
+        ) : (
+          <>
+            <PageHero
+              badge="We're Hiring Across Multiple Roles"
+              title="Build the Future of Cloud"
+              highlight="With Us"
+              subtitle="Join a team of 180+ certified cloud engineers working on some of India's most complex cloud infrastructure challenges. Funded certifications, fast growth, real impact."
+              accent="violet"
+            />
+
+            {/* Perks */}
+            <section className="careers-perks section">
+              <div className="container">
+                <div className="careers-perks__header">
+                  <div className="section-label">Why Xammer</div>
+                  <h2 className="section-title">Why Engineers Choose Xammer</h2>
+                  <div className="divider" />
+                </div>
+                <div className="careers-perks__grid">
+                  {perks.map((p, i) => (
+                    <div className={`careers-perks__card glass-card`} key={i}>
+                      <div className={`careers-perks__icon careers-perks__icon--${p.color}`}>{p.icon}</div>
+                      <h3 className="careers-perks__title">{p.title}</h3>
+                      <p className="careers-perks__desc">{p.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Job openings (live from Odoo Recruitment) */}
+            <section className="careers-jobs section">
+              <div className="careers-jobs__bg" aria-hidden />
+              <div className="container">
+                {isCareersApiConfigured() ? (
+                  <JobsSection onOpen={openJob} />
+                ) : (
+                  <div className="careers-state glass-card">Our openings are being updated. Please check back soon.</div>
+                )}
+
+                <div className="careers-jobs__cta glass-card">
+                  <h3>Don't See a Perfect Fit?</h3>
+                  <p>We're always looking for exceptional cloud engineers. Send your resume to <a href="mailto:careers@xammer.com">careers@xammer.com</a> with the role you'd want to build.</p>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+      </main>
+    </>
+  );
+};
 
 export default CareersPage;
