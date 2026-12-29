@@ -20,6 +20,8 @@ export class CareersApiError extends Error {
   }
 }
 
+
+
 const GENERIC_MESSAGE = 'We could not load our openings right now. Please try again in a moment.';
 
 const toError = (status, body) => {
